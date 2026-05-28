@@ -1,0 +1,104 @@
+{
+  "info": {
+    "name": "Critter Chronologer API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8082" },
+    { "key": "customerId", "value": "1" },
+    { "key": "petId", "value": "1" },
+    { "key": "employeeId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Test App",
+      "request": { "method": "GET", "url": "{{baseUrl}}/test" }
+    },
+    {
+      "name": "Create Customer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test Customer\",\n  \"phoneNumber\": \"123-456-7890\",\n  \"notes\": \"Prefers morning appointments\"\n}" },
+        "url": "{{baseUrl}}/user/customer"
+      }
+    },
+    {
+      "name": "Get Customers",
+      "request": { "method": "GET", "url": "{{baseUrl}}/user/customer" }
+    },
+    {
+      "name": "Create Pet",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"type\": \"CAT\",\n  \"name\": \"Mochi\",\n  \"ownerId\": {{customerId}},\n  \"birthDate\": \"2021-04-02\",\n  \"notes\": \"Likes gentle brushing\"\n}" },
+        "url": "{{baseUrl}}/pet"
+      }
+    },
+    {
+      "name": "Get Pet",
+      "request": { "method": "GET", "url": "{{baseUrl}}/pet/{{petId}}" }
+    },
+    {
+      "name": "Get Pets By Owner",
+      "request": { "method": "GET", "url": "{{baseUrl}}/pet/owner/{{customerId}}" }
+    },
+    {
+      "name": "Get Owner By Pet",
+      "request": { "method": "GET", "url": "{{baseUrl}}/user/customer/pet/{{petId}}" }
+    },
+    {
+      "name": "Create Employee",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Avery Walker\",\n  \"skills\": [\"FEEDING\", \"PETTING\", \"WALKING\"]\n}" },
+        "url": "{{baseUrl}}/user/employee"
+      }
+    },
+    {
+      "name": "Set Employee Availability",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "[\"MONDAY\", \"TUESDAY\", \"WEDNESDAY\"]" },
+        "url": "{{baseUrl}}/user/employee/{{employeeId}}"
+      }
+    },
+    {
+      "name": "Find Employees For Service",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"skills\": [\"PETTING\"],\n  \"date\": \"2019-12-25\"\n}" },
+        "url": "{{baseUrl}}/user/employee/availability"
+      }
+    },
+    {
+      "name": "Create Schedule",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"employeeIds\": [{{employeeId}}],\n  \"petIds\": [{{petId}}],\n  \"date\": \"2019-12-25\",\n  \"activities\": [\"PETTING\"]\n}" },
+        "url": "{{baseUrl}}/schedule"
+      }
+    },
+    {
+      "name": "Get All Schedules",
+      "request": { "method": "GET", "url": "{{baseUrl}}/schedule" }
+    },
+    {
+      "name": "Get Schedule For Employee",
+      "request": { "method": "GET", "url": "{{baseUrl}}/schedule/employee/{{employeeId}}" }
+    },
+    {
+      "name": "Get Schedule For Pet",
+      "request": { "method": "GET", "url": "{{baseUrl}}/schedule/pet/{{petId}}" }
+    },
+    {
+      "name": "Get Schedule For Customer",
+      "request": { "method": "GET", "url": "{{baseUrl}}/schedule/customer/{{customerId}}" }
+    }
+  ]
+}
